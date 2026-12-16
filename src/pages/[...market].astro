@@ -1,0 +1,42 @@
+---
+import Site from '../layouts/Site.astro';
+import Calculator from '../components/Calculator';
+import {markets,platforms,type Market} from '../lib/market';
+import {ArrowRight,ChartNoAxesCombined,BookOpen,ChevronDown} from 'lucide-react';
+export function getStaticPaths(){
+  return markets.map(market=>({params:{market:platforms[market].path.slice(1,-1)||undefined},props:{market}}));
+}
+interface Props {market:Market}
+const {market}=Astro.props;
+const p=platforms[market];
+const general=market==='general';
+const title=general?'คำนวณกำไรออนไลน์ คิดต้นทุนและตั้งราคาขายฟรี':`คำนวณกำไร ${p.name} รวมค่าธรรมเนียมและ${p.extra}`;
+const description=general?'คำนวณกำไรต่อชิ้นและราคาขายสำหรับ Shopee, Lazada และ TikTok Shop หักค่าแพ็ก ค่าโฆษณาและค่าธรรมเนียมได้ทันที ไม่ต้องสมัครสมาชิก':`${title} ${p.hint}`;
+const faqs=[
+  ['คำนวณกำไรต่อชิ้นอย่างไร?', 'ราคาขาย ลบต้นทุนสินค้า ค่าแพ็ก ค่าโฆษณา และค่าธรรมเนียมรวม เช่น ขาย 200 บาท ต้นทุน 90 บาท ค่าแพ็ก 10 บาท ค่าโฆษณา 20 บาท สมมติค่าธรรมเนียม 15% หรือ 30 บาท จะเหลือ 50 บาท คิดเป็น 25% ของราคาขาย'],
+  [general?'ค่าธรรมเนียม 15% คืออัตราจริงหรือไม่?':`ต้องใส่${p.extra}เท่าไร?`,general?'15% เป็นตัวอย่างสำหรับทดลองเท่านั้น เลือกช่องทางการขายแล้วใส่อัตราจากใบสรุปยอดของร้าน ระบบจำอัตราแยกตามช่องทาง เมื่อล้างข้อมูลจะล้างตัวเลขสินค้าร่วมและค่าธรรมเนียมของช่องทางที่เปิดอยู่':`${p.hint} ถ้าไม่ได้ใช้บริการให้ใส่ 0 ตรวจสอบว่าอัตราทุกตัวคิดจากราคาขายฐานเดียวกัน`],
+  ['ถ้าขายหลายชิ้นในหนึ่งออเดอร์ต้องกรอกอย่างไร?', 'สำหรับสินค้าราคาเท่ากัน ให้หารค่าใช้จ่ายที่คิดต่อออเดอร์ด้วยจำนวนชิ้นก่อนกรอก เช่น ค่าแพ็ก 12 บาทสำหรับ 3 ชิ้น ให้กรอก 4 บาทต่อชิ้น'],
+  ['อยากได้กำไรตามเป้าต้องตั้งราคาเท่าไร?', 'กด “คำนวณราคาขายตามกำไรที่ต้องการ” แล้วกรอกกำไรเป็นบาท ระบบจะรวมต้นทุนกับกำไรเป้าหมาย หารด้วยสัดส่วนที่เหลือหลังหักค่าธรรมเนียม และปัดราคาขึ้นเป็นสตางค์']
+];
+---
+<Site title={title} description={description} calculator>
+  <div class="intro flex items-center justify-between">
+    <div><h1>คำนวณ<span class="accent">กำไร</span>{general?'ต่อชิ้น':<> <span class="whitespace-nowrap">{p.name}</span></>}</h1>
+      <p>{general?'รู้กำไรและราคาคุ้มทุน หลังหักค่าใช้จ่ายทั้งหมด':`รวม${p.extra}`}</p>
+    </div>
+    <svg class="flight" viewBox="0 0 320 110" fill="none" aria-hidden="true">
+      <path d="M4 75C90 111 155 32 124 25C90 18 94 116 220 65L284 36" stroke="#9abaf9" stroke-width="2.5" stroke-dasharray="6 9" stroke-linecap="round"/>
+      <circle cx="4" cy="75" r="3.5" fill="#87adf5"/>
+      <path d="m270 34 35-16-15 36-6-13Z" fill="#719efb"/><path d="m284 41 21-23-15 36Z" fill="#3c73ed"/>
+    </svg>
+    <img src="/shop.webp" alt="" width="384" height="160" fetchpriority="high"/>
+  </div>
+  <Calculator market={market} client:load/>
+  <div class="links">
+    <a href="/compare-platforms/"><ChartNoAxesCombined/><div><h3>เปรียบเทียบกำไร 3 แพลตฟอร์ม</h3><p>ใช้ต้นทุนเดียวกัน ดูว่าขายช่องทางไหนเหลือมากกว่า</p></div><ArrowRight/></a>
+    <a href="/blog/"><BookOpen/><div><h3>คู่มือสำหรับคนขายออนไลน์</h3><p>วิธีคิดต้นทุน ตั้งราคา และวางแผนส่วนลด</p></div><ArrowRight/></a>
+  </div>
+  <section class="faq"><h2>คำถามที่พบบ่อย</h2>
+    {faqs.map(([q,a])=><details><summary>{q}<ChevronDown size={18}/></summary><p>{a}</p></details>)}
+  </section>
+</Site>

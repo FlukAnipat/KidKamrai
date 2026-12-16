@@ -1,0 +1,11 @@
+---
+import Site from '../layouts/Site.astro';
+import Compare from '../components/Compare';
+---
+<Site title="เปรียบเทียบกำไร Shopee, Lazada และ TikTok Shop" description="เปรียบเทียบค่าธรรมเนียมและกำไรทั้งสามแพลตฟอร์มด้วยราคาขายและต้นทุนเดียวกัน">
+  <div class="inner"><h1>เปรียบเทียบกำไร 3 แพลตฟอร์ม</h1>
+  <p>ใช้ราคาขายและต้นทุนเดียวกัน กรอกอัตราจริงให้ครบทุกช่องทาง ใส่ 0 หากไม่มีค่าธรรมเนียม</p>
+  <Compare client:load/>
+  <p>อัตราเสริมคิดจากราคาขายเดียวกับค่าธรรมเนียมหลัก ค่าเว้นว่างในช่องเสริมคิดเป็นศูนย์ ผลลัพธ์เป็นค่าประมาณ</p>
+  <a href="/methodology/" class="primary">ดูวิธีคำนวณ</a></div>
+</Site>

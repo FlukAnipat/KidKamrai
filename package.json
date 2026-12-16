@@ -1,0 +1,46 @@
+{
+  "name": "kidkamrai",
+  "private": true,
+  "type": "module",
+  "overrides": { "css-what": "8.1.0" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "postbuild": "node scripts/offline.mjs",
+    "preview": "astro preview --host 127.0.0.1 --port 4322",
+    "check": "astro check",
+    "lint": "eslint src tests",
+    "test": "vitest run tests/profit.test.ts",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/noto-sans-thai": "^5.3.1",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "lucide-react": "^1.93.0",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^4.1.12",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/react": "^7.0.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "@types/node": "^24.19.5",
+    "astro": "^7.5.2",
+    "node": "^24.24.0",
+    "oxc-transform-react": "^0.156.0",
+    "sharp": "^0.35.6",
+    "three": "^0.187.0",
+    "vite": "^8.4.4"
+  }
+}

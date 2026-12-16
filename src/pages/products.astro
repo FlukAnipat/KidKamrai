@@ -1,0 +1,8 @@
+---
+import Site from '../layouts/Site.astro';
+import Library from '../components/Library';
+---
+<Site title="สินค้าของฉัน" description="เปิดรายการที่บันทึกในเบราว์เซอร์นี้" privatePage>
+  <div class="inner"><h1>สินค้าของฉัน</h1><p>เก็บได้ 10 รายการในเบราว์เซอร์นี้เท่านั้น เปิดสินค้าเพื่อคำนวณต่อด้วยตัวเลขที่บันทึกไว้</p>
+  <Library client:load/></div>
+</Site>

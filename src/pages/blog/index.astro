@@ -1,0 +1,15 @@
+---
+import Site from '../../layouts/Site.astro';
+import {articles} from '../../lib/articles';
+import {ArrowRight,Calculator,Percent,ShoppingBag,Video,CalendarDays,Tags,ChartNoAxesCombined,Scale} from 'lucide-react';
+const icons=[Calculator,Percent,ShoppingBag,Video,CalendarDays,Tags,ChartNoAxesCombined,Scale];
+---
+<Site title="บทความเรื่องต้นทุนและกำไรสำหรับแม่ค้าออนไลน์" description="อ่านวิธีตั้งราคา หาจุดคุ้มทุน และตรวจค่าธรรมเนียมร้านค้าออนไลน์ พร้อมตัวอย่างคำนวณ">
+  <div class="inner"><h1>คู่มือสำหรับคนขายออนไลน์</h1>
+    <p>เลือกคำถามที่อยากรู้ ดูตัวอย่างตัวเลข แล้วลองคำนวณกับสินค้าของคุณ</p>
+    <div class="links">{articles.map(({slug,title,intro},i)=>{
+      const Icon=icons[i];
+      return <a href={`/blog/${slug}/`}><Icon/><div><h3>{title}</h3><p>{intro}</p></div><ArrowRight/></a>
+    })}</div>
+  </div>
+</Site>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 136" fill="none">
+ <defs>
+  <linearGradient id="front" x2=".85" y2="1"><stop stop-color="#f4f9ff"/><stop offset="1" stop-color="#c5dbff"/></linearGradient>
+  <linearGradient id="side" x2=".75" y2="1"><stop stop-color="#9fc5ff"/><stop offset="1" stop-color="#6699ff"/></linearGradient>
+  <linearGradient id="gold" x2=".2" y2="1"><stop stop-color="#fff2ad"/><stop offset="1" stop-color="#ffc341"/></linearGradient>
+  <g id="coin" stroke="#df9217" stroke-width="1.6">
+   <path d="M-21 0v6a21 6 0 0042 0V0" fill="#ffba34"/>
+   <ellipse rx="21" ry="6" fill="url(#gold)"/>
+   <path d="M-13 6v4m5-3v4m5-4v4" stroke="#ffdf77"/>
+  </g>
+  <path id="star" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10"/>
+ </defs>
+ <ellipse cx="182" cy="117" rx="100" ry="8" fill="#dae7ff"/>
+ <path d="M8 99c30 19 82-8 66-26-14-16-40 25 15 26 16 0 32-6 47-24M207 62q66 2 86-42" stroke="#749ffa" stroke-dasharray="5 6" stroke-width="2.3" stroke-linecap="round"/>
+ <path d="M278 22l26-12-8 28-6-12z" fill="#5286ff"/>
+ <g transform="rotate(-7 164 70)" stroke="#3566d8" stroke-width="2" stroke-linejoin="round">
+  <path fill="url(#front)" d="M110 36l64 19v64l-64-21z"/>
+  <path fill="url(#side)" d="M174 55l53-25v62l-53 27z"/>
+  <path fill="#e2eeff" d="M110 36l50-21 67 15-53 25z"/>
+  <path fill="#538cff" d="M132 42l51-22 20 5-53 23v23l-5-5-4 3-4-5-5 1z"/>
+  <path d="M120 85l16 5m-16 1l10 3" stroke-linecap="round" stroke-width="3"/>
+  <path d="M201 84v-15l-5 9m5-9 5 4m5 6V64l-5 9m5-9 5 4m-20 23 21-11" stroke="#e9f4ff" stroke-linecap="round" stroke-width="2.6"/>
+ </g>
+ <use href="#coin" x="245" y="107"/><use href="#coin" x="245" y="100"/><use href="#coin" x="245" y="93"/><use href="#coin" x="245" y="86"/>
+ <g transform="translate(215 100) rotate(12)">
+  <circle r="23" fill="url(#gold)" stroke="#e39716" stroke-width="2"/>
+  <circle r="18" stroke="#eda11f" stroke-width="1.6"/>
+  <path d="M-6-10V10H2C12 10 12 0 2 0H-6 1C10 0 10-10 1-10H-6M0-13V13" stroke="#ca7a09" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+ </g>
+ <use href="#star" x="85" y="39" fill="#5689fc"/><use href="#star" x="244" y="22" fill="#ffbd31"/><use href="#star" x="284" y="89" fill="#91b6ff"/>
+ <circle cx="63" cy="50" r="3" fill="#a0c1ff"/><circle cx="264" cy="65" r="3" fill="#6096ff"/>
+</svg>

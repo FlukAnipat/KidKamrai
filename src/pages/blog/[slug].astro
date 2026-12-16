@@ -1,0 +1,23 @@
+---
+import Site from '../../layouts/Site.astro';
+import {articles} from '../../lib/articles';
+import {platforms} from '../../lib/market';
+export function getStaticPaths(){
+  return articles.map(article=>({params:{slug:article.slug},props:{article}}));
+}
+interface Props {article:(typeof articles)[number]}
+const {article}=Astro.props;
+const platform=Object.values(platforms).find(p=>p.path===article.tool);
+---
+<Site title={article.title} description={article.intro}>
+  <article class="inner reading">
+    <a href="/blog/" class="accent">← บทความทั้งหมด</a>
+    <h1 class="mt-5">{article.title}</h1>
+    <p>{article.intro}</p>
+    <div class="paper">
+      {article.sections.map(([heading,body])=><><h2>{heading}</h2><p>{body}</p></>)}
+      <p>ตัวเลขเป็นกรณีสมมติเพื่ออธิบาย <a href="/methodology/">วิธีคำนวณ</a> {platform?.source && <a href={platform.source}>ตรวจรายละเอียดจาก {platform.name} ↗</a>}</p>
+    </div>
+    <a href={article.tool} class="primary">ลองคำนวณด้วยตัวเอง →</a>
+  </article>
+</Site>

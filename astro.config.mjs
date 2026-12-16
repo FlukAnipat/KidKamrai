@@ -1,0 +1,18 @@
+import { defineConfig } from "astro/config";
+import react from "@astrojs/react";
+import tailwindcss from "@tailwindcss/vite";
+import sitemap from "@astrojs/sitemap";
+
+const site = process.env.SITE_URL;
+
+export default defineConfig({
+  devToolbar: { enabled: false },
+  site,
+  integrations: [
+    react(),
+    ...(site
+      ? [sitemap({ filter: (url) => !url.endsWith("/products/") })]
+      : []),
+  ],
+  vite: { plugins: [tailwindcss()] },
+});
